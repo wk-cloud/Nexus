@@ -245,13 +245,12 @@ public class FileUtils extends FileUtil {
 
     /**
      * 创建日期层级目录 (返回以年月日命名的目录)
-     * @description
-     * basePath 为空，返回 /2024/01/13
-     * </br>
-     * basePath 为 /xxx，返回 /xxx/2024/01/13
      *
      * @param basePath 基本路径，示例：/xxx
      * @return {@link String} 日期层级目录，示例：/2024/01/13
+     * @description basePath 为空，返回 /2024/01/13
+     * </br>
+     * basePath 为 /xxx，返回 /xxx/2024/01/13
      */
     public static String createDateLevelDirectory(String basePath) {
         String directoryPath = getDateLevelDirectoryPath(basePath);
@@ -263,13 +262,12 @@ public class FileUtils extends FileUtil {
 
     /**
      * 获取日期层级目录路径
-     * @description
-     * basePath 为空，返回 /2024/01/13
-     * </br>
-     * basePath 为 /xxx，返回 /xxx/2024/01/13
      *
      * @param basePath 基本路径，示例：/xxx
      * @return {@link String} 日期层级目录，示例：/2024/01/13
+     * @description basePath 为空，返回 /2024/01/13
+     * </br>
+     * basePath 为 /xxx，返回 /xxx/2024/01/13
      */
     public static String getDateLevelDirectoryPath(String basePath) {
         if (StringUtils.isBlank(basePath)) {
@@ -303,13 +301,12 @@ public class FileUtils extends FileUtil {
 
     /**
      * 创建日期目录
-     * @description
-     * basePath 为空，返回 /20240113
-     * </br>
-     * basePath 为 /xxx，返回 /xxx/20240113
      *
      * @param basePath 基本路径，示例：/xxx
      * @return {@link String} 日期目录，示例：/20240113
+     * @description basePath 为空，返回 /20240113
+     * </br>
+     * basePath 为 /xxx，返回 /xxx/20240113
      */
     public static String createDateDirectory(String basePath) {
         String directoryPath = getDateDirectoryPath(basePath);
@@ -321,13 +318,12 @@ public class FileUtils extends FileUtil {
 
     /**
      * 获取日期目录路径
-     * @description
-     * basePath 为空，返回 /20240113
-     * </br>
-     * basePath 为 /xxx，返回 /xxx/20240113
      *
      * @param basePath 基本路径，示例：/xxx
      * @return {@link String} 日期目录，示例：/20240113
+     * @description basePath 为空，返回 /20240113
+     * </br>
+     * basePath 为 /xxx，返回 /xxx/20240113
      */
     public static String getDateDirectoryPath(String basePath) {
         if (StringUtils.isBlank(basePath)) {
@@ -484,12 +480,17 @@ public class FileUtils extends FileUtil {
      * @return 哈希值
      */
     public static String getFileHashBySHA256(FileInputStream fis) {
-        byte[] bytes = calculateSHA256(fis);
-        StringBuilder result = new StringBuilder();
-        for (byte b : bytes) {
-            result.append(String.format("%02x", b));
-        }
-        return result.toString();
+        return HexFormat.of().formatHex(calculateSHA256(fis));
+    }
+
+    /**
+     * 将字节数组转换为String类型哈希值
+     *
+     * @param is 输入流
+     * @return 哈希值
+     */
+    public static String getFileHashBySHA256(InputStream is) {
+        return HexFormat.of().formatHex(calculateSHA256(is));
     }
 
     /**
@@ -499,12 +500,57 @@ public class FileUtils extends FileUtil {
      * @return 哈希值
      */
     public static String getFileHashByMD5(FileInputStream fis) {
-        byte[] bytes = calculateMd5(fis);
-        StringBuilder result = new StringBuilder();
-        for (byte b : bytes) {
-            result.append(String.format("%02x", b));
+        return HexFormat.of().formatHex(calculateMd5(fis));
+    }
+
+    /**
+     * 将字节数组转换为String类型哈希值
+     *
+     * @param is 输入流
+     * @return 哈希值
+     */
+    public static String getFileHashByMD5(InputStream is) {
+        return HexFormat.of().formatHex(calculateMd5(is));
+    }
+
+    /**
+     * 计算 SHA256
+     *
+     * @param is 输入流
+     * @return {@link byte[] }
+     */
+    public static byte[] calculateSHA256(InputStream is) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] buffer = new byte[8192];
+            int len;
+            while ((len = is.read(buffer)) != -1) {
+                digest.update(buffer, 0, len);
+            }
+            return digest.digest();
+        } catch (NoSuchAlgorithmException | IOException e) {
+            throw new RuntimeException(e);
         }
-        return result.toString();
+    }
+
+    /**
+     * 计算 MD5
+     *
+     * @param is 输入流
+     * @return {@link byte[] }
+     */
+    public static byte[] calculateMd5(InputStream is) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("MD5");
+            byte[] buffer = new byte[8192];
+            int len;
+            while ((len = is.read(buffer)) != -1) {
+                digest.update(buffer, 0, len);
+            }
+            return digest.digest();
+        } catch (NoSuchAlgorithmException | IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**

@@ -38,3 +38,6 @@ application-prod.yml
 application-prod.yaml
 application-local.yml
 application-local.yaml
+
+### public目录
+public/

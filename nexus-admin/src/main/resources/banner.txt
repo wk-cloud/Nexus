@@ -8,3 +8,4 @@
  ${AnsiColor.GREEN}:: Spring Boot ::${AnsiColor.DEFAULT}               (v${spring-boot.version})
  ${AnsiColor.GREEN}:: Spring Application Name ::${AnsiColor.DEFAULT}   (${spring.application.name})
  ${AnsiColor.GREEN}:: profile active ::${AnsiColor.DEFAULT}            (${spring.profiles.active})
+ ${AnsiColor.GREEN}:: server port ::${AnsiColor.DEFAULT}               (${server.port})

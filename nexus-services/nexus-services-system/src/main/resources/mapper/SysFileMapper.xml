@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.nexus.system.mapper.SysFileMapper">
+
+
+    <!-- getFileTypes -->
+    <select id="getFileTypes" resultType="java.lang.String">
+        select distinct content_type
+        from t_sys_file_manage
+        where content_type is not null and content_type != ''
+    </select>
+
+
+    <!-- getFileSuffixs -->
+    <select id="getFileSuffixs" resultType="java.lang.String">
+        select distinct file_suffix
+        from t_sys_file_manage
+        where file_suffix is not null and file_suffix != ''
+    </select>
+</mapper>

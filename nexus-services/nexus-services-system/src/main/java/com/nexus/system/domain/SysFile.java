@@ -1,17 +1,26 @@
-package com.nexus.common.oss.domain;
+package com.nexus.system.domain;
 
+import com.baomidou.mybatisplus.annotation.TableName;
+import com.nexus.common.mybatisplus.core.domain.BaseEntity;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import org.springframework.web.multipart.MultipartFile;
+
+import java.io.Serializable;
 
 /**
- * 上传文件 DTO
+ * 系统文件
+ *
+ * @author wk
+ * @date 2024/01/02
  */
+@TableName("sys_file")
+@EqualsAndHashCode(callSuper = true)
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class FileUploadDto {
+public class SysFile extends BaseEntity implements Serializable {
 
     /**
      * 文件名
@@ -19,9 +28,19 @@ public class FileUploadDto {
     private String fileName;
 
     /**
+     * 文件原始名称
+     */
+    private String originalName;
+
+    /**
      * 文件后缀
      */
     private String fileSuffix;
+
+    /**
+     * 文件url
+     */
+    private String url;
 
     /**
      * 文件类型
@@ -39,19 +58,9 @@ public class FileUploadDto {
     private String fileHash;
 
     /**
-     * 已上传大小
-     */
-    private Long uploadedSize;
-
-    /**
      * 切片数量
      */
     private Integer chunkCount;
-
-    /**
-     * 已上传成功的切片数量
-     * */
-    private Integer uploadedChunkCount;
 
     /**
      * 切片尺寸
@@ -59,13 +68,8 @@ public class FileUploadDto {
     private Long chunkSize;
 
     /**
-     * 切片索引
+     * 删除标识
      */
-    private Integer chunkIndex;
-
-    /**
-     * 文件
-     */
-    private MultipartFile file;
+    private Integer deleted;
 
 }

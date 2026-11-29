@@ -5,13 +5,14 @@ import com.nexus.common.core.utils.FileUtils;
 import com.nexus.common.core.utils.SpringUtils;
 import com.nexus.common.core.utils.StringUtils;
 import com.nexus.common.oss.config.properties.FileUploadProperties;
-import com.nexus.common.oss.domain.FileUploadDto;
+import com.nexus.common.oss.domain.dto.FileUploadDto;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URL;
 import java.util.Comparator;
 import java.util.List;
@@ -218,7 +219,7 @@ public class FileUploadUtils {
             return false;
         }
 
-        URL url = new URL(fileUrl);
+        URL url = URI.create(fileUrl).toURL();
 
         String path = url.getPath();
 

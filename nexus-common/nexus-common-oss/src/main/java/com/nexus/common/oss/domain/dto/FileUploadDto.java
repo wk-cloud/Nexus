@@ -1,4 +1,4 @@
-package com.nexus.common.oss.domain;
+package com.nexus.common.oss.domain.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
